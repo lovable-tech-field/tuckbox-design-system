@@ -1,0 +1,110 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .page { display: flex; flex-direction: column; gap: var(--layout-section-gap); }
+
+  /* ---------------- Dashboard */
+  .hero { min-width: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--layout-gutter); }
+  @media (min-width: 1280px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .dashGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gutter); }
+  .primary, .aside { display: flex; flex-direction: column; gap: var(--layout-gutter); min-width: 0; }
+  @media (min-width: 1280px) {
+    .dashGrid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .primary { grid-column: span 8; }
+    .primaryFull { grid-column: span 12; }
+    .aside { grid-column: span 4; }
+  }
+
+  /* ---------------- List / detail */
+  .ldGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gutter); }
+  .ldList { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .ldDetail { min-width: 0; }
+  .back { display: inline-flex; align-items: center; gap: 6px; height: var(--control-touch-target); margin: 0 0 var(--space-3) calc(var(--space-2) * -1); padding: 0 var(--space-2); border-radius: var(--radius-sm); font-weight: 700; color: var(--primary); }
+  .back svg { width: 18px; height: 18px; }
+  .ldEmpty { display: none; }
+  @media (min-width: 1024px) {
+    .ldGrid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .ldList { grid-column: span 5; }
+    .ldDetail { grid-column: span 7; }
+    .back { display: none; }
+    .ldSticky { position: sticky; top: calc(var(--layout-header-height) + var(--space-6)); }
+    .ldEmpty { display: flex; align-items: center; justify-content: center; min-height: 320px; padding: var(--space-8); text-align: center; color: var(--muted-foreground); border: var(--stroke-line) dashed var(--line); border-radius: var(--radius-lg); background: var(--sunken); }
+  }
+
+  /* ---------------- Form */
+  .formGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-section-gap); }
+  .formMain { display: flex; flex-direction: column; gap: var(--layout-section-gap); min-width: 0; }
+  .formSection { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-6); border-top: var(--stroke-line) solid var(--line); }
+  .formSection:first-child { border-top: 0; padding-top: 0; }
+  .formSectionHead { display: flex; align-items: center; gap: var(--space-3); }
+  .stepBurst { font-size: 20px; }
+  .formSectionTitle { composes: h3 from "../styles/type.module.css"; }
+  .formSectionDescription { composes: bodySm from "../styles/type.module.css"; color: var(--muted-foreground); }
+  .formFields { display: flex; flex-direction: column; gap: var(--space-4); }
+  .summary { min-width: 0; }
+  .formActions { min-width: 0; }
+  @media (min-width: 1024px) {
+    .withSummary { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--layout-gutter); }
+    .withSummary .formMain { grid-column: 1 / span 7; }
+    .withSummary .summary { grid-column: 9 / span 4; grid-row: 1 / span 2; }
+    .withSummary .summary > * { position: sticky; top: calc(var(--layout-header-height) + var(--space-6)); }
+    .withSummary .formActions { grid-column: 1 / span 7; }
+  }
+
+  /* ---------------- Settings */
+  .setGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .setNav { margin-inline: calc(var(--layout-page-margin) * -1); padding-inline: var(--layout-page-margin); overflow-x: auto; scrollbar-width: none; }
+  .setNav::-webkit-scrollbar { display: none; }
+  .setNavList { display: flex; gap: var(--space-2); padding: 2px 8px 8px 2px; }
+  .setNavList > li { flex: none; }
+  .setNavItem { composes: bodySm from "../styles/type.module.css"; display: flex; align-items: center; min-height: var(--control-touch-target); padding: 0 var(--space-4); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-full); font-weight: 700; white-space: nowrap; background: var(--card); }
+  .setNavItem[aria-current="page"] { background: var(--foreground); color: var(--background); }
+  .setBody { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; max-width: var(--layout-container-narrow); }
+  @media (min-width: 768px) {
+    .setGrid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--layout-gutter); }
+    .setNav { grid-column: span 3; margin: 0; padding: 0; overflow: visible; }
+    .setNavList { flex-direction: column; padding: 0; }
+    .setNavItem { width: 100%; border-color: transparent; background: none; border-radius: var(--radius-md); }
+    .setNavItem:hover { background: var(--accent); }
+    .setNavItem[aria-current="page"] { border-color: var(--line); background: var(--foreground); }
+    .setBody { grid-column: span 9; }
+  }
+  .setRow { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-bottom: 1.5px solid var(--border); }
+  .setRow:last-child { border-bottom: 0; }
+  .setRowInline { flex-direction: row; align-items: center; justify-content: space-between; }
+  .setRowText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .setRowLabel { font-weight: 700; }
+  .setRowDescription { composes: bodySm from "../styles/type.module.css"; color: var(--muted-foreground); }
+  .setRowControl { flex: none; }
+  @media (min-width: 768px) {
+    .setRow { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-5); }
+  }
+
+  /* ---------------- Auth */
+  .auth { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100dvh; background: var(--background); }
+  .authForm { display: flex; flex-direction: column; padding: calc(var(--space-6) + var(--safe-top)) max(var(--layout-page-margin), var(--safe-right)) calc(var(--space-8) + var(--safe-bottom)) max(var(--layout-page-margin), var(--safe-left)); }
+  .authInner { display: flex; flex-direction: column; width: 100%; max-width: 420px; margin: 0 auto; padding-top: var(--space-10); flex: 1; }
+  .authStep { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-6); font-weight: 700; font-size: 14px; color: var(--muted-foreground); }
+  .authTitle { composes: h1 from "../styles/type.module.css"; text-wrap: balance; }
+  .authDescription { composes: body from "../styles/type.module.css"; margin-top: var(--space-2); color: var(--muted-foreground); }
+  .authFields { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-8); }
+  .authFields > button { width: 100%; }
+  .authFooter { composes: bodySm from "../styles/type.module.css"; margin-top: var(--space-8); color: var(--muted-foreground); }
+  .authFooter a { color: var(--foreground); font-weight: 700; text-decoration: underline; text-decoration-color: var(--highlight); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  .authAside { display: none; }
+  @media (min-width: 1024px) {
+    .auth { grid-template-columns: 1fr 1fr; }
+    .authForm { padding: var(--space-10) var(--space-16); }
+    .authInner { justify-content: center; padding-top: 0; }
+    .authAside { display: flex; position: relative; overflow: hidden; background: var(--primary); border-left: var(--stroke-line) solid var(--line); }
+  }
+  .collage { position: relative; flex: 1; min-height: 640px; }
+  .collageBurst { position: absolute; top: 12%; left: 50%; transform: translateX(-50%); }
+  .collageCard { position: absolute; top: 26%; left: 50%; width: 320px; transform: translateX(-46%) rotate(-7deg); }
+  .collageFee { position: absolute; top: 14%; right: 12%; }
+  .collageNote { position: absolute; top: 58%; left: 14%; }
+  .collageLine { composes: display from "../styles/type.module.css"; position: absolute; left: var(--space-16); bottom: var(--space-16); color: var(--primary-foreground); }
+
+  /* Last, so it beats the display values above. */
+  @media (max-width: 1023px) { .hideBelowLg { display: none; } }
+}

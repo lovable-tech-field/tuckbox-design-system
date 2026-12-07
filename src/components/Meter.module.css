@@ -1,0 +1,13 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .meter { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .track { height: 18px; border: var(--stroke-line) solid var(--line); border-radius: var(--radius-full); background: var(--sunken); overflow: hidden; }
+  .lg { height: 24px; }
+  .fill { display: block; height: 100%; border-right: var(--stroke-line) solid var(--line); transition: width var(--motion-slow) var(--motion-ease-emphasized); }
+  .fill[style*="width: 0%"] { border-right: 0; }
+  .highlight { background: var(--highlight); }
+  .moneyin { background: var(--money-in); }
+  .info { background: var(--palette-parma-300); }
+  .primary { background: var(--primary); }
+  .labels { composes: bodySm from "../styles/type.module.css"; display: flex; justify-content: space-between; gap: var(--space-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+}

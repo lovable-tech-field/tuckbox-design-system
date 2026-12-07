@@ -1,0 +1,20 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .list { display: inline-flex; max-width: 100%; gap: 4px; padding: 4px; overflow-x: auto; scrollbar-width: none; border: var(--stroke-line) solid var(--line); border-radius: var(--radius-full); background: var(--card); }
+  .list::-webkit-scrollbar { display: none; }
+  .trigger {
+    composes: bodySm from "../styles/type.module.css";
+    flex: none;
+    min-height: 36px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  .trigger:hover { color: var(--foreground); background: var(--accent); }
+  .trigger[data-state="active"] { background: var(--foreground); color: var(--background); }
+  .content { padding-top: var(--space-4); }
+  .content:focus-visible { outline-offset: 4px; }
+  @media (max-width: 767px) { .trigger { min-height: var(--control-touch-target); } }
+}

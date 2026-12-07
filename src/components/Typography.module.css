@@ -1,0 +1,7 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .heading { text-wrap: balance; color: inherit; }
+  .heading mark { background: none; color: var(--primary); }
+  .muted { color: var(--muted-foreground); }
+  .hand { color: var(--muted-foreground); }
+}

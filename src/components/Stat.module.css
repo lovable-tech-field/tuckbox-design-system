@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .stat { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: var(--space-4); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-md); background: var(--card); color: var(--card-foreground); }
+  .tint { background: var(--sunken); }
+  .sun { background: var(--secondary); color: var(--secondary-foreground); }
+  .ink { background: var(--sidebar); color: var(--sidebar-foreground); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .label { composes: bodySm from "../styles/type.module.css"; font-weight: 600; color: var(--muted-foreground); }
+  .sun .label, .ink .label { color: inherit; opacity: 0.85; }
+  .icon svg { width: 20px; height: 20px; }
+  .value { composes: amountLg from "../styles/type.module.css"; font-size: clamp(26px, 22px + 1.2vw, 40px); line-height: 1; }
+  .delta { composes: bodySm from "../styles/type.module.css"; color: var(--muted-foreground); }
+  .sun .delta, .ink .delta { color: inherit; opacity: 0.85; }
+}

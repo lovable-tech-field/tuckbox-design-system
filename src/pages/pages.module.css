@@ -1,0 +1,42 @@
+/* Showcase-only page layout bits. Shipped code never needs this file. */
+.balanceHero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-5); }
+.balanceMain { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.balanceLabel { font-weight: 700; opacity: 0.9; }
+.balanceCap { max-width: 420px; }
+.quick { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.cardSide { position: relative; display: none; align-items: center; justify-content: center; }
+.cardSide > div { transform: rotate(4deg); }
+.cardSticker { position: absolute; top: 4px; left: 0; }
+@media (min-width: 900px) {
+  .balanceHero { grid-template-columns: 1.2fr 1fr; padding: var(--space-8); align-items: center; }
+  .cardSide { display: flex; }
+}
+.billRow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1.5px solid var(--border); }
+.billRow:last-child { border-bottom: 0; }
+.billMain { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.billDue { font-size: 14px; color: var(--muted-foreground); }
+.detailHead { display: flex; align-items: center; gap: var(--space-4); }
+.detailHeadText { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-6); font-size: 15.5px; }
+.dl dt { color: var(--muted-foreground); font-weight: 600; }
+.dl dd { font-weight: 600; text-align: right; }
+.splitRow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1.5px solid var(--border); }
+.splitRow:last-child { border-bottom: 0; }
+.grow { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.muted { color: var(--muted-foreground); font-size: 14px; }
+.stickerCorner { position: absolute; top: -16px; right: 18px; }
+.mateRow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.mateRow + .mateRow { border-top: 1.5px solid var(--border); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+@media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+.summaryRow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.cardLead { position: relative; display: flex; justify-content: center; padding: var(--space-6) var(--space-4) var(--space-8); }
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gutter); }
+@media (min-width: 1024px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.stickerStage { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-6); padding: var(--space-4) var(--space-2) var(--space-2); }
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.swatch { border: var(--stroke-line) solid var(--line); border-radius: var(--radius-md); overflow: hidden; font-size: 13px; }
+.swatch i { display: block; height: 48px; border-bottom: var(--stroke-line) solid var(--line); }
+.swatch div { padding: 6px 8px; display: flex; flex-direction: column; }
+.swatch b { font-size: 14px; }

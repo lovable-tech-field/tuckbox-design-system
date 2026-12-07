@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .mark { width: 40px; height: 40px; flex: none; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--palette-liquorice-900); }
+  .words { display: flex; flex-direction: column; line-height: 1; }
+  .word { font-family: var(--font-family-display); font-weight: 800; font-stretch: 80%; font-size: 27px; letter-spacing: -0.02em; }
+  .box { color: var(--palette-raspberry-600); }
+  .tagline { font-family: var(--font-family-hand); font-weight: 700; font-size: 16px; color: var(--palette-liquorice-600); margin-top: 2px; }
+  .inverted { color: var(--palette-white); }
+  .inverted .box { color: var(--palette-sherbet-400); }
+  .inverted .tagline { color: var(--palette-liquorice-300); }
+  :global(.dark) .logo:not(.inverted) { color: var(--palette-white); }
+  :global(.dark) .logo:not(.inverted) .box { color: var(--palette-raspberry-400); }
+}

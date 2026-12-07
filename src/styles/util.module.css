@@ -1,0 +1,8 @@
+@layer theme, base, components, utilities;
+@layer components.util {
+  .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  /* Horizontal scroller for chips and tabs on mobile: no scrollbar, edge-to-edge inside the page margin. */
+  .scroller { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; padding: 2px 8px 10px 2px; }
+  .scroller::-webkit-scrollbar { display: none; }
+}

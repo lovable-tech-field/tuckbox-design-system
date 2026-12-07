@@ -1,0 +1,35 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .overlay { position: fixed; inset: 0; z-index: var(--z-overlay); background: color-mix(in srgb, var(--palette-liquorice-950) 55%, transparent); }
+  .content {
+    position: fixed;
+    z-index: var(--z-dialog);
+    inset: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: var(--space-3) var(--space-5) calc(var(--space-5) + var(--safe-bottom));
+    background: var(--popover);
+    color: var(--popover-foreground);
+    border-top: var(--stroke-line) solid var(--line);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    box-shadow: var(--shadow-sheet);
+  }
+  .grabber { align-self: center; width: 44px; height: 5px; border-radius: 3px; background: var(--line); opacity: 0.35; }
+  .close { position: absolute; top: var(--space-2); right: var(--space-2); width: var(--control-touch-target); height: var(--control-touch-target); display: grid; place-items: center; border-radius: var(--radius-full); color: var(--muted-foreground); }
+  .close:hover { background: var(--accent); color: var(--foreground); }
+  .close svg { width: 22px; height: 22px; }
+  .header { display: flex; flex-direction: column; gap: var(--space-1); padding-right: var(--space-10); }
+  .title { composes: h2 from "../styles/type.module.css"; }
+  .description { composes: body from "../styles/type.module.css"; color: var(--muted-foreground); }
+  .footer { display: flex; flex-direction: column-reverse; gap: var(--space-3); padding-top: var(--space-2); }
+  .footer > * { width: 100%; }
+  @media (min-width: 768px) {
+    .content { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 48px)); padding: var(--space-6); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-hard-xl); }
+    .grabber { display: none; }
+    .footer { flex-direction: row; justify-content: flex-end; }
+    .footer > * { width: auto; }
+  }
+}

@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .alert { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); padding: var(--space-4); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); }
+  .icon { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+  .body { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .title { composes: h4 from "../styles/type.module.css"; }
+  .text { composes: bodySm from "../styles/type.module.css"; }
+  .action { flex: none; align-self: center; }
+  .info { background: var(--info-subtle); color: var(--info-strong); }
+  .success { background: var(--success-subtle); color: var(--success-strong); }
+  .warning { background: var(--warning-subtle); color: var(--warning-strong); }
+  .danger { background: var(--destructive-subtle); color: var(--destructive-strong); }
+  @media (max-width: 767px) { .action { flex-basis: 100%; } }
+}

@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .pot { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-4); text-align: left; background: var(--card); color: var(--card-foreground); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-hard); }
+  .interactive { transition: transform var(--motion-fast) var(--motion-ease-standard), box-shadow var(--motion-fast); }
+  @media (hover: hover) { .interactive:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard-lg); } }
+  .interactive:active { transform: translate(3px, 3px); box-shadow: var(--shadow-press); }
+  .tag { display: flex; min-height: 26px; }
+  .name { composes: h3 from "../styles/type.module.css"; }
+  .note { composes: bodySm from "../styles/type.module.css"; font-weight: 600; color: var(--muted-foreground); }
+  .footer { display: flex; gap: var(--space-2); flex-wrap: wrap; padding-top: var(--space-3); border-top: 2px dashed var(--border); }
+}

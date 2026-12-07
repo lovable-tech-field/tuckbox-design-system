@@ -1,0 +1,128 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .shell { min-height: 100dvh; background: var(--background); color: var(--foreground); }
+  .column { display: flex; flex-direction: column; min-height: 100dvh; }
+  .main { flex: 1; padding-top: var(--space-6); padding-bottom: calc(var(--layout-bottom-nav-height) + var(--safe-bottom) + var(--space-8)); }
+
+  /* ---------------- Sidebar (md+) */
+  .sidebar { display: none; }
+  .topbar { display: none; }
+  @media (min-width: 768px) {
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: var(--z-header);
+      display: flex;
+      flex-direction: column;
+      width: var(--layout-sidebar-collapsed);
+      padding-left: var(--safe-left);
+      background: var(--sidebar);
+      color: var(--sidebar-foreground);
+      border-right: var(--stroke-line) solid var(--line);
+    }
+    .column { padding-left: var(--layout-sidebar-collapsed); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-header);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-2);
+      height: var(--layout-header-height);
+      padding: 0 var(--layout-page-margin);
+      background: var(--background);
+      border-bottom: var(--stroke-line) solid var(--line);
+    }
+    .main { padding-top: var(--space-8); padding-bottom: var(--space-12); }
+  }
+  @media (min-width: 1024px) {
+    .sidebar:not([data-collapsed]) { width: var(--layout-sidebar-width); }
+    .shell:not([data-collapsed]) .column { padding-left: var(--layout-sidebar-width); }
+  }
+
+  .brandRow { display: flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--layout-header-height); padding: 0 var(--space-4); flex: none; }
+  .brandFull { display: none; }
+  .brandMark { display: inline-flex; }
+  .toggle { display: none; width: 36px; height: 36px; place-items: center; border-radius: var(--radius-sm); color: var(--sidebar-muted); }
+  .toggle:hover { background: var(--sidebar-active); color: var(--sidebar-foreground); }
+  .toggle svg { width: 18px; height: 18px; }
+  @media (min-width: 1024px) {
+    .toggle { display: grid; }
+    .sidebar:not([data-collapsed]) .brandRow { justify-content: space-between; padding-left: var(--space-5); }
+    .sidebar:not([data-collapsed]) .brandFull { display: inline-flex; }
+    .sidebar:not([data-collapsed]) .brandMark { display: none; }
+    .sidebar[data-collapsed] .brandRow { flex-direction: column; height: auto; padding-block: var(--space-3); }
+  }
+
+  .nav { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: var(--space-3); overflow-y: auto; }
+  .navItem {
+    composes: bodySm from "../styles/type.module.css";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    height: 46px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    color: var(--sidebar-muted);
+    font-weight: 700;
+    text-align: left;
+  }
+  .navItem:hover { background: var(--sidebar-active); color: var(--sidebar-foreground); }
+  .navItem[aria-current="page"] { background: var(--highlight); color: var(--highlight-foreground); }
+  .navIcon { width: 20px; height: 20px; flex: none; }
+  .navLabel, .navBadge { display: none; }
+  .navBadge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-full); background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 800; display: none; place-items: center; }
+  @media (min-width: 1024px) {
+    .sidebar:not([data-collapsed]) .navItem { justify-content: flex-start; padding: 0 var(--space-4); }
+    .sidebar:not([data-collapsed]) .navLabel { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sidebar:not([data-collapsed]) .navBadge { display: grid; }
+  }
+
+  .user { display: flex; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-4); border-top: 1.5px solid var(--sidebar-active); }
+  .userText { display: none; flex-direction: column; min-width: 0; }
+  .userName { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .userDetail { font-size: 13px; color: var(--sidebar-muted); }
+  @media (min-width: 1024px) {
+    .sidebar:not([data-collapsed]) .user { justify-content: flex-start; padding-left: var(--space-5); }
+    .sidebar:not([data-collapsed]) .userText { display: flex; }
+  }
+
+  /* ---------------- Mobile header (<md) */
+  .mobileHeader {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: calc(var(--layout-header-height) + var(--safe-top));
+    padding: var(--safe-top) max(var(--layout-page-margin), var(--safe-right)) 0 max(var(--layout-page-margin), var(--safe-left));
+    background: var(--background);
+    border-bottom: var(--stroke-line) solid var(--line);
+  }
+  .mobileMark { width: 34px; height: 34px; }
+  .mobileTitle { composes: h3 from "../styles/type.module.css"; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mobileActions { display: flex; align-items: center; gap: var(--space-1); }
+  @media (min-width: 768px) { .mobileHeader { display: none; } }
+
+  /* ---------------- Bottom nav (<md) */
+  .bottomNav { position: fixed; inset: auto 0 0 0; z-index: var(--z-header); padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left); background: var(--sidebar); border-top: var(--stroke-line) solid var(--line); }
+  .bottomList { display: flex; }
+  .bottomList > li { flex: 1; min-width: 0; }
+  .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; height: var(--layout-bottom-nav-height); color: var(--sidebar-muted); }
+  .tabIcon { display: grid; place-items: center; width: 52px; height: 30px; border-radius: var(--radius-full); transition: background-color var(--motion-base) var(--motion-ease-standard); }
+  .tabIcon svg { width: 22px; height: 22px; }
+  .tabLabel { max-width: 100%; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 700; }
+  .tab[aria-current="page"] { color: var(--sidebar-foreground); }
+  .tab[aria-current="page"] .tabIcon { background: var(--highlight); color: var(--highlight-foreground); }
+  @media (min-width: 768px) { .bottomNav { display: none; } }
+
+  .moreList { display: flex; flex-direction: column; gap: 4px; }
+  .moreItem { composes: body from "../styles/type.module.css"; display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--control-touch-target); padding: 0 var(--space-3); border-radius: var(--radius-md); font-weight: 600; }
+  .moreItem svg { width: 20px; height: 20px; color: var(--muted-foreground); }
+  .moreItem:hover { background: var(--accent); }
+  .moreItem[aria-current="page"] { background: var(--highlight-subtle); color: var(--highlight-strong); }
+  .moreBadge { margin-left: auto; font-size: 13px; color: var(--muted-foreground); }
+}

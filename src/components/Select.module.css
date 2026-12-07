@@ -1,0 +1,40 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .trigger {
+    composes: body from "../styles/type.module.css";
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    height: var(--control-height-md);
+    padding: 0 var(--space-3);
+    text-align: left;
+    background: var(--card);
+    color: var(--card-foreground);
+    border: var(--stroke-line) solid var(--input);
+    border-radius: var(--radius-md);
+  }
+  .trigger[data-placeholder] { color: var(--muted-foreground); }
+  .trigger[data-invalid] { border-color: var(--destructive); }
+  .trigger:focus-visible { box-shadow: var(--shadow-hard-sm); }
+  .chevron { width: 20px; height: 20px; flex: none; }
+  .content {
+    z-index: var(--z-tooltip);
+    min-width: var(--radix-select-trigger-width);
+    max-height: min(360px, var(--radix-select-content-available-height));
+    overflow: hidden;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    border: var(--stroke-line) solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-hard);
+  }
+  .viewport { padding: 4px; }
+  .item { composes: body from "../styles/type.module.css"; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--control-touch-target); padding: 6px var(--space-3); border-radius: var(--radius-sm); outline: none; cursor: pointer; user-select: none; }
+  .item[data-highlighted] { background: var(--accent); }
+  .item[data-state="checked"] { font-weight: 700; }
+  .itemText { display: flex; flex-direction: column; }
+  .hint { font-size: 13px; color: var(--muted-foreground); font-weight: 500; }
+  .indicator svg { width: 18px; height: 18px; }
+}

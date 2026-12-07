@@ -1,0 +1,5 @@
+/* Tuckbox typefaces, all OFL, self-hosted via @fontsource-variable.
+   Bricolage Grotesque uses the "standard" file: weight AND width axes, because the display style is condensed (font-stretch 76–82%). */
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/caveat";

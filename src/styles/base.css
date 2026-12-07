@@ -1,0 +1,46 @@
+/* Tuckbox base layer: a small reset (the package ships no Tailwind preflight), page defaults, focus and motion.
+   Layer order matches Tailwind v4's, so in a Tailwind app these merge into its layers and utilities still win. */
+@layer theme, base, components, utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  html {
+    font-family: var(--font-family-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  html.dark { color-scheme: dark; }
+  body { font-size: var(--type-body-size); line-height: var(--type-body-line-height); }
+  h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+  ol, ul, menu { list-style: none; }
+  img, svg, video, canvas { display: block; max-width: 100%; }
+  button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; background: transparent; }
+  button, [role="button"] { cursor: pointer; }
+  a { color: inherit; text-decoration: inherit; }
+  table { border-collapse: collapse; }
+  ::selection { background-color: var(--highlight); color: var(--highlight-foreground); }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+}
+
+/* Motion: Radix state attributes drive enter animations. Respects reduced motion. */
+@keyframes tb-fade-in { from { opacity: 0; } }
+@keyframes tb-slide-up { from { transform: translateY(100%); } }
+@keyframes tb-slide-left { from { transform: translateX(-100%); } }
+@keyframes tb-slide-right { from { transform: translateX(100%); } }
+@keyframes tb-pop { from { opacity: 0; transform: translate(-50%, -46%) rotate(-1.5deg) scale(0.96); } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-tb-motion="fade"][data-state="open"] { animation: tb-fade-in var(--motion-base) var(--motion-ease-standard); }
+  [data-tb-motion="sheet-bottom"][data-state="open"] { animation: tb-slide-up var(--motion-sheet) var(--motion-ease-emphasized); }
+  [data-tb-motion="sheet-left"][data-state="open"] { animation: tb-slide-left var(--motion-sheet) var(--motion-ease-emphasized); }
+  [data-tb-motion="sheet-right"][data-state="open"] { animation: tb-slide-right var(--motion-sheet) var(--motion-ease-emphasized); }
+  [data-tb-motion="dialog"][data-state="open"] { animation: tb-slide-up var(--motion-sheet) var(--motion-ease-emphasized); }
+  @media (min-width: 768px) {
+    [data-tb-motion="dialog"][data-state="open"] { animation: tb-pop var(--motion-slow) var(--motion-ease-pop); }
+  }
+}

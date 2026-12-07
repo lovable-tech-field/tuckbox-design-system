@@ -1,0 +1,10 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lg { composes: amountLg from "../styles/type.module.css"; }
+  .md { composes: amount from "../styles/type.module.css"; }
+  .sm { font-weight: 700; }
+  .pence { font-size: 0.55em; letter-spacing: 0; }
+  .chip { display: inline-flex; align-items: center; padding: 1px 8px; border: 2px solid var(--line); border-radius: var(--radius-md); background: var(--money-in); color: var(--money-in-foreground); }
+  .md.chip { font-size: 0.85em; }
+}

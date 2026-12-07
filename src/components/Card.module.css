@@ -1,0 +1,35 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--card);
+    color: var(--card-foreground);
+    border: var(--stroke-line) solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hard);
+  }
+  .default {}
+  .flat { box-shadow: none; }
+  .tint { background: var(--sunken); box-shadow: none; }
+  .sun { background: var(--secondary); color: var(--secondary-foreground); }
+  .ink { background: var(--sidebar); color: var(--sidebar-foreground); }
+  .raspberry { background: var(--primary); color: var(--primary-foreground); }
+  .interactive { cursor: pointer; transition: transform var(--motion-fast) var(--motion-ease-standard), box-shadow var(--motion-fast) var(--motion-ease-standard); }
+  @media (hover: hover) { .interactive:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard-lg); } }
+  .interactive:active { transform: translate(3px, 3px); box-shadow: var(--shadow-press); }
+
+  .header { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-5) var(--space-5) 0; }
+  .title { composes: h3 from "../styles/type.module.css"; }
+  .description { composes: bodySm from "../styles/type.module.css"; color: var(--muted-foreground); }
+  .ink .description, .raspberry .description { color: inherit; opacity: 0.85; }
+  .content { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); }
+  .footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-top: 2px dashed var(--border); }
+  @media (max-width: 767px) {
+    .header { padding: var(--space-4) var(--space-4) 0; }
+    .content { padding: var(--space-4); }
+    .footer { padding: var(--space-3) var(--space-4); }
+  }
+}

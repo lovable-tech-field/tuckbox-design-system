@@ -1,0 +1,35 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1.586;
+    padding: 16px 18px;
+    overflow: hidden;
+    border: var(--stroke-line) solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-hard);
+    isolation: isolate;
+  }
+  .card::after { content: ""; position: absolute; z-index: -1; right: -18%; top: -26%; width: 58%; aspect-ratio: 1; border-radius: 50%; border: var(--stroke-line) solid var(--palette-liquorice-900); }
+  .raspberry { background: var(--palette-raspberry-600); color: var(--palette-white); }
+  .raspberry::after { background: var(--palette-sherbet-400); }
+  .ink { background: var(--palette-liquorice-900); color: var(--palette-white); }
+  .ink::after { background: var(--palette-raspberry-600); }
+  .sherbet { background: var(--palette-sherbet-400); color: var(--palette-liquorice-900); }
+  .sherbet::after { background: var(--palette-spearmint-400); }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: var(--font-family-display); font-weight: 800; font-stretch: 80%; font-size: 21px; letter-spacing: -0.02em; }
+  .contactless { width: 24px; height: 24px; }
+  .chip { align-self: center; width: 40px; height: 30px; border: 2px solid var(--palette-liquorice-900); border-radius: 6px; background: var(--palette-sherbet-400); }
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .num { font-variant-numeric: tabular-nums; }
+  .card.frozen { background: var(--palette-liquorice-400); color: var(--palette-white); }
+  .card.frozen::after { background: var(--palette-liquorice-300); }
+  .frozen::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, var(--palette-white) 35%, transparent) 10px 14px); }
+  .frozenTag { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-6deg); display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: var(--stroke-line) solid var(--palette-liquorice-900); border-radius: var(--radius-full); background: var(--palette-parma-300); color: var(--palette-liquorice-900); font-family: var(--font-family-display); font-weight: 800; font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 4px 4px 0 0 var(--palette-liquorice-900); }
+  .frozenTag svg { width: 18px; height: 18px; }
+}

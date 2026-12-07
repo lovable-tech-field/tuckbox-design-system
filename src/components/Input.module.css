@@ -1,0 +1,41 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .box {
+    composes: body from "../styles/type.module.css";
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    height: var(--control-height-md);
+    padding: 0 var(--space-3);
+    background: var(--card);
+    color: var(--card-foreground);
+    border: var(--stroke-line) solid var(--input);
+    border-radius: var(--radius-md);
+    transition: box-shadow var(--motion-fast) var(--motion-ease-standard);
+  }
+  .box:focus-within { box-shadow: var(--shadow-hard-sm); outline: 3px solid var(--ring); outline-offset: 2px; }
+  .box[data-invalid] { border-color: var(--destructive); }
+  .disabled { opacity: 0.55; }
+  .input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font: inherit; color: inherit; }
+  .input::placeholder { color: var(--muted-foreground); opacity: 1; }
+  .affix { display: inline-flex; align-items: center; color: var(--muted-foreground); font-weight: 600; flex: none; }
+  .affix svg { width: 18px; height: 18px; }
+
+  .amount { composes: amountLg from "../styles/type.module.css"; height: auto; padding: var(--space-2) var(--space-4); }
+  .amount .affix { color: var(--foreground); font-weight: inherit; }
+
+  .textarea {
+    composes: body from "../styles/type.module.css";
+    width: 100%;
+    min-height: 104px;
+    padding: var(--space-3);
+    background: var(--card);
+    color: var(--card-foreground);
+    border: var(--stroke-line) solid var(--input);
+    border-radius: var(--radius-md);
+    resize: vertical;
+  }
+  .textarea:focus-visible { box-shadow: var(--shadow-hard-sm); }
+  .textarea[data-invalid] { border-color: var(--destructive); }
+}

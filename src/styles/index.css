@@ -1,0 +1,10 @@
+/* Tuckbox styling entry for the source copy (Lovable attach, Git, upload). Import once at the app root:
+     import "./design-system/tuckbox/styles/index.css";      (or @import it from the app's main CSS)
+   Components import their own CSS Modules, so nothing else is needed.
+   In a Tailwind v4 app that also wants Tuckbox utilities (bg-primary, text-h1, shadow-hard, px-page) in page code,
+   add AFTER @import "tailwindcss":
+     @import "./design-system/tuckbox/styles/tailwind-theme.css";
+   From the npm package instead: import "@lovable-tech-field/tuckbox-ui/fonts.css" and ".../styles.css". */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";

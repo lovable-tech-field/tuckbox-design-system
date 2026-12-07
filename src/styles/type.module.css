@@ -1,0 +1,22 @@
+/* The type ramp as composable classes, in the nested layer components.type: a component that composes a style and
+   then overrides it (font-size, text-transform) always wins, whatever order the bundler emits the files in.
+   Components pull a style in with
+     composes: h3 from "../styles/type.module.css";
+   Every value comes from tokens.css (--type-<style>-*), so the ramp stays fluid and token-driven. */
+@layer theme, base, components, utilities;
+@layer components.type {
+  .displayXl { font-family: var(--type-display-xl-family); font-size: var(--type-display-xl-size); line-height: var(--type-display-xl-line-height); letter-spacing: var(--type-display-xl-letter-spacing); font-weight: var(--type-display-xl-weight); font-stretch: var(--type-display-xl-font-stretch); }
+  .display { font-family: var(--type-display-family); font-size: var(--type-display-size); line-height: var(--type-display-line-height); letter-spacing: var(--type-display-letter-spacing); font-weight: var(--type-display-weight); font-stretch: var(--type-display-font-stretch); }
+  .h1 { font-family: var(--type-h1-family); font-size: var(--type-h1-size); line-height: var(--type-h1-line-height); letter-spacing: var(--type-h1-letter-spacing); font-weight: var(--type-h1-weight); font-stretch: var(--type-h1-font-stretch); }
+  .h2 { font-family: var(--type-h2-family); font-size: var(--type-h2-size); line-height: var(--type-h2-line-height); letter-spacing: var(--type-h2-letter-spacing); font-weight: var(--type-h2-weight); font-stretch: var(--type-h2-font-stretch); }
+  .h3 { font-family: var(--type-h3-family); font-size: var(--type-h3-size); line-height: var(--type-h3-line-height); letter-spacing: var(--type-h3-letter-spacing); font-weight: var(--type-h3-weight); font-stretch: var(--type-h3-font-stretch); }
+  .h4 { font-family: var(--type-h4-family); font-size: var(--type-h4-size); line-height: var(--type-h4-line-height); letter-spacing: var(--type-h4-letter-spacing); font-weight: var(--type-h4-weight); }
+  .bodyLg { font-family: var(--type-body-lg-family); font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-line-height); font-weight: var(--type-body-lg-weight); }
+  .body { font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); font-weight: var(--type-body-weight); }
+  .bodySm { font-family: var(--type-body-sm-family); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line-height); font-weight: var(--type-body-sm-weight); }
+  .caption { font-family: var(--type-caption-family); font-size: var(--type-caption-size); line-height: var(--type-caption-line-height); letter-spacing: var(--type-caption-letter-spacing); font-weight: var(--type-caption-weight); }
+  .overline { font-family: var(--type-overline-family); font-size: var(--type-overline-size); line-height: var(--type-overline-line-height); letter-spacing: var(--type-overline-letter-spacing); font-weight: var(--type-overline-weight); font-stretch: var(--type-overline-font-stretch); text-transform: uppercase; }
+  .amountLg { font-family: var(--type-amount-lg-family); font-size: var(--type-amount-lg-size); line-height: var(--type-amount-lg-line-height); letter-spacing: var(--type-amount-lg-letter-spacing); font-weight: var(--type-amount-lg-weight); font-stretch: var(--type-amount-lg-font-stretch); font-variant-numeric: tabular-nums; }
+  .amount { font-family: var(--type-amount-family); font-size: var(--type-amount-size); line-height: var(--type-amount-line-height); letter-spacing: var(--type-amount-letter-spacing); font-weight: var(--type-amount-weight); font-stretch: var(--type-amount-font-stretch); font-variant-numeric: tabular-nums; }
+  .hand { font-family: var(--type-hand-family); font-size: var(--type-hand-size); line-height: var(--type-hand-line-height); font-weight: var(--type-hand-weight); }
+}

@@ -1,0 +1,23 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .group { composes: scroller from "../styles/util.module.css"; }
+  .chip {
+    composes: bodySm from "../styles/type.module.css";
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--control-touch-target);
+    padding: 0 var(--space-4);
+    font-weight: 700;
+    border: var(--stroke-line) solid var(--line);
+    border-radius: var(--radius-full);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-hard-sm);
+    transition: transform var(--motion-fast) var(--motion-ease-standard), box-shadow var(--motion-fast);
+  }
+  .chip:active { transform: translate(2px, 2px); box-shadow: var(--shadow-press); }
+  .chip[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+  .count { font-variant-numeric: tabular-nums; opacity: 0.7; font-weight: 600; }
+}

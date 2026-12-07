@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .chart { container-type: inline-size; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .plot { position: relative; margin: 24px 0 0 44px; }
+  .grid { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--border); }
+  .grid em { position: absolute; left: -44px; top: -9px; width: 38px; text-align: right; font: 600 12.5px/1 var(--font-family-sans); font-style: normal; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .bars { position: absolute; inset: 0; display: grid; gap: 10px; align-items: end; }
+  .bar { position: relative; min-height: 2px; background: var(--palette-parma-300); border: 2px solid var(--line); border-bottom: 0; border-radius: 4px 4px 0 0; }
+  .top { background: var(--highlight); }
+  .bar b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 4px; font: 700 12px/1 var(--font-family-sans); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--foreground); }
+  .axis { display: grid; gap: 10px; margin-left: 44px; padding-top: 8px; border-top: var(--stroke-line) solid var(--line); text-align: center; font: 600 13px/1 var(--font-family-sans); color: var(--muted-foreground); }
+  @container (max-width: 420px) {
+    .bar:not(.top) b { display: none; }
+    .bars, .axis { gap: 6px; }
+  }
+}

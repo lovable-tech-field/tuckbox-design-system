@@ -1,0 +1,30 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .wrap { width: 100%; overflow-x: auto; background: var(--card); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); }
+  .table { composes: bodySm from "../styles/type.module.css"; width: 100%; border-collapse: collapse; }
+  .caption { composes: srOnly from "../styles/util.module.css"; }
+  .thead { background: var(--sunken); }
+  .th { composes: overline from "../styles/type.module.css"; height: 40px; padding: 0 var(--space-4); text-align: left; color: var(--muted-foreground); border-bottom: var(--stroke-line) solid var(--line); }
+  .tr { border-bottom: 1.5px solid var(--border); }
+  tbody .tr:last-child { border-bottom: 0; }
+  .td { padding: var(--control-density-comfortable) var(--space-4); vertical-align: middle; }
+  [data-density="compact"] .td { padding-block: var(--control-density-compact); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .clickable { cursor: pointer; }
+  .clickable:hover { background: var(--accent); }
+  .desktop { display: none; }
+  .cards { display: flex; flex-direction: column; background: var(--card); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  .cards > li + li { border-top: 1.5px solid var(--border); }
+  .cardBtn { display: flex; gap: var(--space-3); width: 100%; min-height: var(--control-touch-target); padding: var(--space-4); text-align: left; }
+  button.cardBtn:active { background: var(--accent); }
+  .cardMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .cardTitle { font-weight: 700; }
+  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--space-4); }
+  .dlItem { min-width: 0; display: flex; flex-direction: column; }
+  .dlItem dt { font-size: 12.5px; color: var(--muted-foreground); }
+  .dlItem dd { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .full { grid-column: span 2; }
+  .tab { font-variant-numeric: tabular-nums; }
+  .chev { width: 20px; height: 20px; flex: none; align-self: center; color: var(--muted-foreground); }
+  @media (min-width: 768px) { .desktop { display: block; } .cards { display: none; } }
+}

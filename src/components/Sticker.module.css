@@ -1,0 +1,32 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .sticker {
+    composes: overline from "../styles/type.module.css";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 14px;
+    font-size: 15px;
+    line-height: 1;
+    white-space: nowrap;
+    border: var(--stroke-line) solid var(--line);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sticker);
+    color: var(--palette-liquorice-900);
+    pointer-events: none;
+    user-select: none;
+  }
+  .sticker svg { width: 1.3em; height: 1.3em; }
+  .sherbet { background: var(--palette-sherbet-400); }
+  .spearmint { background: var(--palette-spearmint-400); }
+  .raspberry { background: var(--palette-raspberry-600); color: var(--palette-white); }
+  .parma { background: var(--palette-parma-300); }
+  .paper { background: var(--palette-white); }
+  .round { flex-direction: column; width: 104px; height: 104px; padding: 0; white-space: normal; text-align: center; line-height: 0.95; gap: 2px; }
+  .sm { font-size: 12.5px; padding: 5px 10px; }
+  .sm.round { width: 76px; height: 76px; }
+  .lg { font-size: 18px; padding: 9px 18px; }
+  .lg.round { width: 128px; height: 128px; }
+  .hand { font-family: var(--font-family-hand); text-transform: none; letter-spacing: 0; font-size: 22px; font-weight: 700; font-stretch: 100%; padding: 4px 14px; }
+}

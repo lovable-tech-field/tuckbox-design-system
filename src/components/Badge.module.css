@@ -1,0 +1,34 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .badge {
+    composes: overline from "../styles/type.module.css";
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    font-size: 12.5px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .solid { border: 2px solid var(--line); }
+  .solid.neutral { background: var(--sunken); color: var(--foreground); }
+  .solid.primary { background: var(--primary); color: var(--primary-foreground); }
+  .solid.highlight { background: var(--highlight); color: var(--highlight-foreground); }
+  .solid.moneyin { background: var(--money-in); color: var(--money-in-foreground); }
+  .solid.warning { background: var(--highlight); color: var(--highlight-foreground); }
+  .solid.danger { background: var(--destructive); color: var(--destructive-foreground); }
+  .solid.info { background: var(--info); color: var(--palette-white); }
+  .solid.ink { background: var(--foreground); color: var(--background); }
+  .subtle { border: 0; }
+  .subtle.neutral { background: var(--muted); color: var(--muted-foreground); }
+  .subtle.primary { background: var(--palette-raspberry-50); color: var(--palette-raspberry-700); }
+  .subtle.highlight, .subtle.warning { background: var(--highlight-subtle); color: var(--highlight-strong); }
+  .subtle.moneyin { background: var(--success-subtle); color: var(--success-strong); }
+  .subtle.danger { background: var(--destructive-subtle); color: var(--destructive-strong); }
+  .subtle.info { background: var(--info-subtle); color: var(--info-strong); }
+  .subtle.ink { background: var(--accent); color: var(--accent-foreground); }
+  :global(.dark) .subtle.primary { background: var(--palette-raspberry-900); color: var(--palette-raspberry-100); }
+}
+@layer components { :global(.dark) .solid.info { color: var(--palette-liquorice-950); } }
